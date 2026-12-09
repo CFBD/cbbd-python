@@ -9,6 +9,7 @@ cbbd/api/__init__.py
 cbbd/api/conferences_api.py
 cbbd/api/draft_api.py
 cbbd/api/games_api.py
+cbbd/api/info_api.py
 cbbd/api/lines_api.py
 cbbd/api/lineups_api.py
 cbbd/api/plays_api.py
@@ -96,6 +97,9 @@ cbbd/models/team_elo.py
 cbbd/models/team_info.py
 cbbd/models/team_leaderboard_adjusted_efficiency.py
 cbbd/models/team_leaderboard_adjusted_efficiency_rankings.py
+cbbd/models/team_rating_history.py
+cbbd/models/team_rating_history_net_rating_change.py
+cbbd/models/team_rating_history_rankings.py
 cbbd/models/team_recruiting_ranking.py
 cbbd/models/team_roster.py
 cbbd/models/team_roster_player.py
@@ -138,6 +142,7 @@ cbbd/models/transfer.py
 cbbd/models/transfer_eligibility.py
 cbbd/models/transfer_origin.py
 cbbd/models/unit_metrics.py
+cbbd/models/user_info.py
 cbbd/models/venue_info.py
 cbbd/py.typed
 cbbd/rest.py
@@ -169,6 +174,7 @@ docs/GameMediaInfo.md
 docs/GameMediaInfoBroadcastsInner.md
 docs/GameStatus.md
 docs/GamesApi.md
+docs/InfoApi.md
 docs/LineProviderInfo.md
 docs/LinesApi.md
 docs/LineupStats.md
@@ -224,6 +230,9 @@ docs/TeamElo.md
 docs/TeamInfo.md
 docs/TeamLeaderboardAdjustedEfficiency.md
 docs/TeamLeaderboardAdjustedEfficiencyRankings.md
+docs/TeamRatingHistory.md
+docs/TeamRatingHistoryNetRatingChange.md
+docs/TeamRatingHistoryRankings.md
 docs/TeamRecruitingRanking.md
 docs/TeamRoster.md
 docs/TeamRosterPlayer.md
@@ -267,6 +276,7 @@ docs/Transfer.md
 docs/TransferEligibility.md
 docs/TransferOrigin.md
 docs/UnitMetrics.md
+docs/UserInfo.md
 docs/VenueInfo.md
 docs/VenuesApi.md
 git_push.sh
@@ -304,6 +314,7 @@ test/test_game_media_info.py
 test/test_game_media_info_broadcasts_inner.py
 test/test_game_status.py
 test/test_games_api.py
+test/test_info_api.py
 test/test_line_provider_info.py
 test/test_lines_api.py
 test/test_lineup_stats.py
@@ -359,6 +370,9 @@ test/test_team_elo.py
 test/test_team_info.py
 test/test_team_leaderboard_adjusted_efficiency.py
 test/test_team_leaderboard_adjusted_efficiency_rankings.py
+test/test_team_rating_history.py
+test/test_team_rating_history_net_rating_change.py
+test/test_team_rating_history_rankings.py
 test/test_team_recruiting_ranking.py
 test/test_team_roster.py
 test/test_team_roster_player.py
@@ -402,6 +416,7 @@ test/test_transfer.py
 test/test_transfer_eligibility.py
 test/test_transfer_origin.py
 test/test_unit_metrics.py
+test/test_user_info.py
 test/test_venue_info.py
 test/test_venues_api.py
 tox.ini
