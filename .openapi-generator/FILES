@@ -54,6 +54,8 @@ cbbd/models/lineup_stats.py
 cbbd/models/lineup_unit_stats.py
 cbbd/models/lineup_unit_stats_four_factors.py
 cbbd/models/lineup_unit_stats_two_pointers.py
+cbbd/models/matchup.py
+cbbd/models/matchup_game.py
 cbbd/models/play_info.py
 cbbd/models/play_info_on_floor_inner.py
 cbbd/models/play_info_participants_inner.py
@@ -90,6 +92,8 @@ cbbd/models/shot_info_location.py
 cbbd/models/shot_info_shooter.py
 cbbd/models/shot_type_breakdown.py
 cbbd/models/srs_info.py
+cbbd/models/team_ats.py
+cbbd/models/team_ats_provider_counts_inner.py
 cbbd/models/team_box_score.py
 cbbd/models/team_box_score_rebounds.py
 cbbd/models/team_directory.py
@@ -100,6 +104,8 @@ cbbd/models/team_leaderboard_adjusted_efficiency_rankings.py
 cbbd/models/team_rating_history.py
 cbbd/models/team_rating_history_net_rating_change.py
 cbbd/models/team_rating_history_rankings.py
+cbbd/models/team_record.py
+cbbd/models/team_records.py
 cbbd/models/team_recruiting_ranking.py
 cbbd/models/team_roster.py
 cbbd/models/team_roster_player.py
@@ -182,6 +188,8 @@ docs/LineupUnitStats.md
 docs/LineupUnitStatsFourFactors.md
 docs/LineupUnitStatsTwoPointers.md
 docs/LineupsApi.md
+docs/Matchup.md
+docs/MatchupGame.md
 docs/PlayInfo.md
 docs/PlayInfoOnFloorInner.md
 docs/PlayInfoParticipantsInner.md
@@ -223,6 +231,8 @@ docs/ShotInfoShooter.md
 docs/ShotTypeBreakdown.md
 docs/SrsInfo.md
 docs/StatsApi.md
+docs/TeamATS.md
+docs/TeamATSProviderCountsInner.md
 docs/TeamBoxScore.md
 docs/TeamBoxScoreRebounds.md
 docs/TeamDirectory.md
@@ -233,6 +243,8 @@ docs/TeamLeaderboardAdjustedEfficiencyRankings.md
 docs/TeamRatingHistory.md
 docs/TeamRatingHistoryNetRatingChange.md
 docs/TeamRatingHistoryRankings.md
+docs/TeamRecord.md
+docs/TeamRecords.md
 docs/TeamRecruitingRanking.md
 docs/TeamRoster.md
 docs/TeamRosterPlayer.md
@@ -322,6 +334,8 @@ test/test_lineup_unit_stats.py
 test/test_lineup_unit_stats_four_factors.py
 test/test_lineup_unit_stats_two_pointers.py
 test/test_lineups_api.py
+test/test_matchup.py
+test/test_matchup_game.py
 test/test_play_info.py
 test/test_play_info_on_floor_inner.py
 test/test_play_info_participants_inner.py
@@ -363,6 +377,8 @@ test/test_shot_info_shooter.py
 test/test_shot_type_breakdown.py
 test/test_srs_info.py
 test/test_stats_api.py
+test/test_team_ats.py
+test/test_team_ats_provider_counts_inner.py
 test/test_team_box_score.py
 test/test_team_box_score_rebounds.py
 test/test_team_directory.py
@@ -373,6 +389,8 @@ test/test_team_leaderboard_adjusted_efficiency_rankings.py
 test/test_team_rating_history.py
 test/test_team_rating_history_net_rating_change.py
 test/test_team_rating_history_rankings.py
+test/test_team_record.py
+test/test_team_records.py
 test/test_team_recruiting_ranking.py
 test/test_team_roster.py
 test/test_team_roster_player.py

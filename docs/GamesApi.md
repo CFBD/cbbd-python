@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**get_game_players**](GamesApi.md#get_game_players) | **GET** /games/players | 
 [**get_game_teams**](GamesApi.md#get_game_teams) | **GET** /games/teams | 
 [**get_games**](GamesApi.md#get_games) | **GET** /games | 
+[**get_records**](GamesApi.md#get_records) | **GET** /records | 
 [**get_scoreboard**](GamesApi.md#get_scoreboard) | **GET** /scoreboard | 
 
 
@@ -353,6 +354,88 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**List[GameInfo]**](GameInfo.md)
+
+### Authorization
+
+[apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_records**
+> List[TeamRecords] get_records(season=season, team=team, conference=conference, team_id=team_id)
+
+
+
+Returns team records and splits. Provide at least a season or team.
+
+### Example
+
+* Bearer Authentication (apiKey):
+```python
+import time
+import os
+import cbbd
+from cbbd.models.team_records import TeamRecords
+from cbbd.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.collegebasketballdata.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = cbbd.Configuration(
+    host = "https://api.collegebasketballdata.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: apiKey
+configuration = cbbd.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with cbbd.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = cbbd.GamesApi(api_client)
+    season = 56 # int | Filters results to the specified season. Omit to return only seasons the team played. (optional)
+    team = 'team_example' # str | Filters results to the specified team name. Omit when using teamId. (optional)
+    conference = 'conference_example' # str | Filters results to the specified conference abbreviation. (optional)
+    team_id = 56 # int | Filters results to the specified team ID. (optional)
+
+    try:
+        api_response = api_instance.get_records(season=season, team=team, conference=conference, team_id=team_id)
+        print("The response of GamesApi->get_records:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling GamesApi->get_records: %s\n" % e)
+```
+
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **season** | **int**| Filters results to the specified season. Omit to return only seasons the team played. | [optional] 
+ **team** | **str**| Filters results to the specified team name. Omit when using teamId. | [optional] 
+ **conference** | **str**| Filters results to the specified conference abbreviation. | [optional] 
+ **team_id** | **int**| Filters results to the specified team ID. | [optional] 
+
+### Return type
+
+[**List[TeamRecords]**](TeamRecords.md)
 
 ### Authorization
 
