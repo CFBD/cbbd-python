@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 
-Returns historical transfer portal activity.
+Returns historical transfer portal activity. Destination filters include teams inferred from rosters.
 
 ### Example
 
@@ -47,7 +47,7 @@ configuration = cbbd.Configuration(
 with cbbd.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbbd.RecruitingApi(api_client)
-    year = 3.4 # float | Filters results to the specified transfer season. (optional)
+    year = 3.4 # float | Filters results to the specified portal cycle. (optional)
     source_team = 'source_team_example' # str | Filters results to the specified source team. (optional)
     destination_team = 'destination_team_example' # str | Filters results to the specified destination team. (optional)
     source_conference = 'source_conference_example' # str | Filters results to the specified source conference abbreviation. (optional)
@@ -68,7 +68,7 @@ with cbbd.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **year** | **float**| Filters results to the specified transfer season. | [optional] 
+ **year** | **float**| Filters results to the specified portal cycle. | [optional] 
  **source_team** | **str**| Filters results to the specified source team. | [optional] 
  **destination_team** | **str**| Filters results to the specified destination team. | [optional] 
  **source_conference** | **str**| Filters results to the specified source conference abbreviation. | [optional] 

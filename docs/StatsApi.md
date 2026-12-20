@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**get_player_season_shooting_stats**](StatsApi.md#get_player_season_shooting_stats) | **GET** /stats/player/shooting/season | 
 [**get_player_season_stats**](StatsApi.md#get_player_season_stats) | **GET** /stats/player/season | 
+[**get_player_season_summary**](StatsApi.md#get_player_season_summary) | **GET** /stats/player/summary | 
 [**get_team_leaderboard_stats**](StatsApi.md#get_team_leaderboard_stats) | **GET** /stats/team/leaderboard | 
 [**get_team_season_shooting_stats**](StatsApi.md#get_team_season_shooting_stats) | **GET** /stats/team/shooting/season | 
 [**get_team_season_stats**](StatsApi.md#get_team_season_stats) | **GET** /stats/team/season | 
@@ -99,11 +100,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_player_season_stats**
-> List[PlayerSeasonStats] get_player_season_stats(season, season_type=season_type, team=team, conference=conference, start_date_range=start_date_range, end_date_range=end_date_range)
+> List[PlayerSeasonStats] get_player_season_stats(season=season, season_type=season_type, team=team, conference=conference, start_date_range=start_date_range, end_date_range=end_date_range, athlete_id=athlete_id)
 
 
 
-Returns player statistics for a season.
+Returns player statistics by team and season. Provide a season or athlete ID.
 
 ### Example
 
@@ -137,15 +138,16 @@ configuration = cbbd.Configuration(
 with cbbd.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbbd.StatsApi(api_client)
-    season = 3.4 # float | The season to return.
+    season = 56 # int | Filters results to the specified season. Omit for the player's full career. (optional)
     season_type = cbbd.SeasonType() # SeasonType | Filters results to the specified season type. (optional)
     team = 'team_example' # str | Filters results to the specified team name. (optional)
     conference = 'conference_example' # str | Filters results to the specified conference abbreviation. (optional)
     start_date_range = '2013-10-20T19:20:30+01:00' # datetime | Includes games starting at or after this ISO 8601 timestamp. (optional)
     end_date_range = '2013-10-20T19:20:30+01:00' # datetime | Includes games starting at or before this ISO 8601 timestamp. (optional)
+    athlete_id = 56 # int | Filters results to the specified athlete ID. (optional)
 
     try:
-        api_response = api_instance.get_player_season_stats(season, season_type=season_type, team=team, conference=conference, start_date_range=start_date_range, end_date_range=end_date_range)
+        api_response = api_instance.get_player_season_stats(season=season, season_type=season_type, team=team, conference=conference, start_date_range=start_date_range, end_date_range=end_date_range, athlete_id=athlete_id)
         print("The response of StatsApi->get_player_season_stats:\n")
         pprint(api_response)
     except Exception as e:
@@ -158,16 +160,108 @@ with cbbd.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **season** | **float**| The season to return. | 
+ **season** | **int**| Filters results to the specified season. Omit for the player&#39;s full career. | [optional] 
  **season_type** | [**SeasonType**](.md)| Filters results to the specified season type. | [optional] 
  **team** | **str**| Filters results to the specified team name. | [optional] 
  **conference** | **str**| Filters results to the specified conference abbreviation. | [optional] 
  **start_date_range** | **datetime**| Includes games starting at or after this ISO 8601 timestamp. | [optional] 
  **end_date_range** | **datetime**| Includes games starting at or before this ISO 8601 timestamp. | [optional] 
+ **athlete_id** | **int**| Filters results to the specified athlete ID. | [optional] 
 
 ### Return type
 
 [**List[PlayerSeasonStats]**](PlayerSeasonStats.md)
+
+### Authorization
+
+[apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_player_season_summary**
+> PlayerSeasonSummaryPage get_player_season_summary(season, athlete_id=athlete_id, team=team, conference=conference, position=position, min_minutes=min_minutes, min_attempts=min_attempts, cursor=cursor)
+
+
+
+Returns season totals and shooting breakdowns by player and team, up to 500 rows per page.
+This endpoint requires Patreon Tier 2 access or higher.
+
+### Example
+
+* Bearer Authentication (apiKey):
+```python
+import time
+import os
+import cbbd
+from cbbd.models.player_season_summary_page import PlayerSeasonSummaryPage
+from cbbd.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.collegebasketballdata.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = cbbd.Configuration(
+    host = "https://api.collegebasketballdata.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: apiKey
+configuration = cbbd.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with cbbd.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = cbbd.StatsApi(api_client)
+    season = 56 # int | The season to return.
+    athlete_id = 56 # int | Filters results to the specified athlete ID. (optional)
+    team = 'team_example' # str | Filters results to the specified team name. (optional)
+    conference = 'conference_example' # str | Filters results to the specified conference abbreviation. (optional)
+    position = 'position_example' # str | Filters results to the specified position abbreviation. (optional)
+    min_minutes = 56 # int | Includes players with at least this many minutes for the team. (optional)
+    min_attempts = 56 # int | Includes players with at least this many field goal attempts in the box scores. (optional)
+    cursor = 'cursor_example' # str | The nextCursor value from the previous page. (optional)
+
+    try:
+        api_response = api_instance.get_player_season_summary(season, athlete_id=athlete_id, team=team, conference=conference, position=position, min_minutes=min_minutes, min_attempts=min_attempts, cursor=cursor)
+        print("The response of StatsApi->get_player_season_summary:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling StatsApi->get_player_season_summary: %s\n" % e)
+```
+
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **season** | **int**| The season to return. | 
+ **athlete_id** | **int**| Filters results to the specified athlete ID. | [optional] 
+ **team** | **str**| Filters results to the specified team name. | [optional] 
+ **conference** | **str**| Filters results to the specified conference abbreviation. | [optional] 
+ **position** | **str**| Filters results to the specified position abbreviation. | [optional] 
+ **min_minutes** | **int**| Includes players with at least this many minutes for the team. | [optional] 
+ **min_attempts** | **int**| Includes players with at least this many field goal attempts in the box scores. | [optional] 
+ **cursor** | **str**| The nextCursor value from the previous page. | [optional] 
+
+### Return type
+
+[**PlayerSeasonSummaryPage**](PlayerSeasonSummaryPage.md)
 
 ### Authorization
 

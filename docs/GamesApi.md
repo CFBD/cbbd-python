@@ -105,7 +105,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_game_players**
-> List[GameBoxScorePlayers] get_game_players(start_date_range=start_date_range, end_date_range=end_date_range, team=team, conference=conference, season=season, season_type=season_type, tournament=tournament)
+> List[GameBoxScorePlayers] get_game_players(start_date_range=start_date_range, end_date_range=end_date_range, team=team, conference=conference, season=season, season_type=season_type, tournament=tournament, athlete_id=athlete_id)
 
 
 
@@ -150,9 +150,10 @@ with cbbd.ApiClient(configuration) as api_client:
     season = 3.4 # float | Filters results to the specified season. (optional)
     season_type = cbbd.SeasonType() # SeasonType | Filters results to the specified season type. (optional)
     tournament = 'tournament_example' # str | Filters results to the specified tournament, such as NCAA or NIT. (optional)
+    athlete_id = 56 # int | Filters results to the specified athlete ID. (optional)
 
     try:
-        api_response = api_instance.get_game_players(start_date_range=start_date_range, end_date_range=end_date_range, team=team, conference=conference, season=season, season_type=season_type, tournament=tournament)
+        api_response = api_instance.get_game_players(start_date_range=start_date_range, end_date_range=end_date_range, team=team, conference=conference, season=season, season_type=season_type, tournament=tournament, athlete_id=athlete_id)
         print("The response of GamesApi->get_game_players:\n")
         pprint(api_response)
     except Exception as e:
@@ -172,6 +173,7 @@ Name | Type | Description  | Notes
  **season** | **float**| Filters results to the specified season. | [optional] 
  **season_type** | [**SeasonType**](.md)| Filters results to the specified season type. | [optional] 
  **tournament** | **str**| Filters results to the specified tournament, such as NCAA or NIT. | [optional] 
+ **athlete_id** | **int**| Filters results to the specified athlete ID. | [optional] 
 
 ### Return type
 

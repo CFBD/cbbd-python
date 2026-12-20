@@ -28,16 +28,16 @@ Name | Type | Description | Notes
 **net_rating** | **float** |  | 
 **porpag** | **float** |  | 
 **effective_field_goal_pct** | **float** |  | 
-**true_shooting_pct** | **float** |  | 
+**true_shooting_pct** | **float** | Points divided by 2 × (FGA + 0.44 × FTA). A fraction in season stats and a percentage in summaries. | 
 **assists_turnover_ratio** | **float** |  | 
-**free_throw_rate** | **float** |  | 
+**free_throw_rate** | **float** | Box score free throw attempts per 100 field goal attempts. | 
 **offensive_rebound_pct** | **float** |  | 
 **field_goals** | [**TeamSeasonUnitStatsFieldGoals**](TeamSeasonUnitStatsFieldGoals.md) |  | 
 **two_point_field_goals** | [**TeamSeasonUnitStatsFieldGoals**](TeamSeasonUnitStatsFieldGoals.md) |  | 
 **three_point_field_goals** | [**TeamSeasonUnitStatsFieldGoals**](TeamSeasonUnitStatsFieldGoals.md) |  | 
 **free_throws** | [**TeamSeasonUnitStatsFieldGoals**](TeamSeasonUnitStatsFieldGoals.md) |  | 
 **rebounds** | [**TeamBoxScoreRebounds**](TeamBoxScoreRebounds.md) |  | 
-**win_shares** | [**PlayerSeasonStatsWinShares**](PlayerSeasonStatsWinShares.md) |  | 
+**win_shares** | [**PlayerSeasonSummaryWinShares**](PlayerSeasonSummaryWinShares.md) |  | 
 
 ## Example
 

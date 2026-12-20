@@ -4,13 +4,18 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**athlete_id** | **int** | CBBD athlete ID, or null if the player could not be matched. | 
+**match_method** | **str** | Both rosters confirm exact_both and normalized_both matches. An exact_origin match uses only the origin roster. A manual match was reviewed. | 
+**transfer_date** | **datetime** | Portal event time in UTC. May reflect a status change. | 
+**joining_season** | **int** | Expected season at the destination, usually the year after the portal cycle. | 
+**destination_source** | **str** | Whether the destination was reported or inferred from the roster. | 
 **id** | **int** |  | 
 **source_id** | **str** |  | 
 **year** | **int** |  | 
 **first_name** | **str** |  | 
 **last_name** | **str** |  | 
 **position** | **str** |  | 
-**origin** | [**TransferOrigin**](TransferOrigin.md) |  | 
+**origin** | [**RecruitCommittedTo**](RecruitCommittedTo.md) |  | 
 **destination** | [**RecruitCommittedTo**](RecruitCommittedTo.md) |  | 
 **eligibility** | [**TransferEligibility**](TransferEligibility.md) |  | 
 **years_remaining** | **int** |  | 
