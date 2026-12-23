@@ -170,7 +170,7 @@ Name | Type | Description  | Notes
 
 
 
-Returns all recorded plays for a UTC date.
+Returns all recorded plays for games starting on a UTC date.
 
 ### Example
 
@@ -203,9 +203,9 @@ configuration = cbbd.Configuration(
 with cbbd.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbbd.PlaysApi(api_client)
-    var_date = '2013-10-20T19:20:30+01:00' # datetime | The date to return in ISO 8601 format (YYYY-MM-DD).
+    var_date = '2013-10-20T19:20:30+01:00' # datetime | The date to return (YYYY-MM-DD).
     shooting_plays_only = True # bool | When true, returns only shooting plays. (optional)
-    utc_offset = 3.4 # float | Shifts the date range by this number of hours from UTC. (optional)
+    utc_offset = 3.4 # float | Hours to add to midnight UTC. Defaults to 0. (optional)
 
     try:
         api_response = api_instance.get_plays_by_date(var_date, shooting_plays_only=shooting_plays_only, utc_offset=utc_offset)
@@ -221,9 +221,9 @@ with cbbd.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **var_date** | **datetime**| The date to return in ISO 8601 format (YYYY-MM-DD). | 
+ **var_date** | **datetime**| The date to return (YYYY-MM-DD). | 
  **shooting_plays_only** | **bool**| When true, returns only shooting plays. | [optional] 
- **utc_offset** | **float**| Shifts the date range by this number of hours from UTC. | [optional] 
+ **utc_offset** | **float**| Hours to add to midnight UTC. Defaults to 0. | [optional] 
 
 ### Return type
 
